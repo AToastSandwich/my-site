@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Hobby</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #ddddff;
+      --surface: #ffffff;
+      --ink: #9960ff;
+      --accent: #9241fc;
+    }
+    body {
+      margin: 0;
+      font-family: "Prompt", Tahoma, sans-serif;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    header, main, footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    h1, h2 { color: var(--accent); }
+    .card {
+      background: var(--surface);
+      padding: 16px;
+      border: 1px solid #e7dccd;
+      border-radius: 12px;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      bordeer-radius: 12px;
+    }
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--accent);
+      padding: 6px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    nav a:hover {
+      background: var(--accent);
+      color: var(--surface);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 600px) {
+      .cards { grid-template-columns: 1fr; }
+      nav { flex-direction: column; }
+    }
+    .btn {
+      background: var(--accent);
+      color: var(--surface);
+      border: 0;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .hidden { display: none; }
+    body.dark {
+      --bg: #000033;
+      --surface: #000000;
+      --ink: #9960ff;
+      --accent: #9241fc;
+    }
+    #bmi label { display: block; margin: 8px 0; }
+    #bmi input { font: inherit; padding: 6px 10px; width: 120px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Hobby</h1>
+    <p>In this page I'm gonna be talking about my hobbies :]</p>
+    <button id="themeBtn" class="btn">
+      Change Color Theme
+    </button>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#tips">Tips</a>
+      <a href="#bmi">BMI Calc</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+  <main>
+    <section id="about">
+      <h2>About my hobby</h2>
+      <p>
+        I love playing video games that are challenging in difficulty, because when I beat something really hard it makes me really happy ^_^
+      </p>
+    </section>
+    <section id="tips">
+      <h2>
+        Tips
+      </h2>
+      <div class="cards">
+        <article class="card">
+          <h3>
+            Take breaks
+          </h3>
+          <p>
+            Sometimes trying too hard or playing for too long might burn you out, so make sure to take breaks sometimes!
+          </p>
+        </article>
+        <article class="card">
+          <h3>
+            Manage your time
+          </h3>
+          <p>
+            Obviously you can't play games all the time. Go do something else too!
+          </p>
+        </article>
+        <article class="card">
+          <h3>
+            Drink water
+          </h3>
+          <p>
+            It is very easy to get too locked in on the game and forget to drink water, so don't forget to drink water every once in a while.
+          </p>
+        </article>
+      </div>
+    </section>
+    <section id="bmi">
+      <h2>
+        BMI Calc
+      </h2>
+      <p>
+        added this because yes <br><br>
+        Input weight and height and hit the button that says "Calculate"
+      </p>
+      <label>Weight (kg) <input id="weight" type="number" placeholder="Ex. 70"></label>
+      <label>Height (cm) <input id="height" type="number" placeholder="Ex. 170"</label>
+        <button id="bmiBtn" class"btn">
+          Calculate
+        </button>
+        <p id="bmiResult"></p>
+    </section>
+    <section id="gallery">
+      <h2>
+        Photos
+      </h2>
+      <p>
+        Some photos of me playing games
+      </p>
+      <img src="picture.png" alt="Picture of me playing Celeste" width="480">
+      <img src="picture2.png" alt="Picture of me playing a game on Roblox" width="480">
+      <img src="picture3.png" alt="Picture of me playing a different game on Roblox" width="480">
+    </section>
+    <section id="faq">
+      <h2>
+        FAQs
+      </h2>
+      <h3>
+        How do you find games to play?
+      </h3>
+      <button id="faqBtn" class="btn" aria-expanded="false">
+        View Answer
+      </button>
+      <p id="faqAnswer" class="hidden">
+        I mostly just find recommendations from YouTube
+      </p>
+    </section>
+    <footer>
+      <p>
+        จัดทำโดย ชิติพัทธ์ อัชฌากุลกิจ ม.4/5 เลขที่ 10
+      </p>
+    </footer>
+    <script>
+      const faqBtn = document.querySelector("#faqBtn");
+      const faqAnswer = document.querySelector("#faqAnswer");
+      faqBtn.addEventListener("click", function () {
+        faqAnswer.classList.toggle("hidden");
+      });
+      const themeBtn = document.querySelector("#themeBtn");
+      themeBtn.addEventListener("click", function () {
+        document.body.classList.toggle("dark");
+      });
+      const bmiBtn = document.querySelector("#bmiBtn");
+      const weightInput = document.querySelector("#weight");
+      const heightInput = document.querySelector("#height");
+      const bmiResult = document.querySelector("#bmiResult");
+      bmiBtn.addEventListener("click", function () {
+        const weight = Number(weightInput.value);
+        const height = Number(heightInput.value) / 100;
+        const bmi = weight / (height * height);
+        bmiResult.textContent = "Your BMI is " + bmi.toFixed(1);
+      });
+    </script>
+  </main>
+</body>
+</html>
