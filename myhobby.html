@@ -23,8 +23,9 @@
       max-width: 960px;
       margin: 0 auto;
       padding: 16px;
+      text-align: left;
     }
-    h1, h2 { color: var(--accent); }
+    h1, h2 { color: var(--accent); text-align:center; }
     .card {
       background: var(--surface);
       padding: 16px;
@@ -34,12 +35,13 @@
     img {
       max-width: 100%;
       height: auto;
-      bordeer-radius: 12px;
+      border-radius: 12px;
     }
     nav {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
+      
     }
     nav a {
       color: var(--accent);
@@ -47,6 +49,7 @@
       border: 1px solid var(--accent);
       border-radius: 999px;
       text-decoration: none;
+      
     }
     nav a:hover {
       background: var(--accent);
@@ -136,18 +139,17 @@
     </section>
     <section id="bmi">
       <h2>
-        BMI Calc
+        Playtime check
       </h2>
       <p>
-        added this because yes <br><br>
-        Input weight and height and hit the button that says "Calculate"
+        added this because why not <br><br>
+        Input your average daily playtime and hit the button that says "Check"
       </p>
-      <label>Weight (kg) <input id="weight" type="number" placeholder="Ex. 70"></label>
-      <label>Height (cm) <input id="height" type="number" placeholder="Ex. 170"</label>
-        <button id="bmiBtn" class"btn">
-          Calculate
+      <label>Playtime (minutes) <input id="playtime" type="number" placeholder="Ex. 120"></label>
+        <button id="checkBtn" class="btn">
+          Check
         </button>
-        <p id="bmiResult"></p>
+        <p id="checkResult"></p>
     </section>
     <section id="gallery">
       <h2>
@@ -156,9 +158,17 @@
       <p>
         Some photos of me playing games
       </p>
+      <div class="cards">
+        <article class="card">
       <img src="picture.png" alt="Picture of me playing Celeste" width="480">
+        </article>
+        <article class="card">
       <img src="picture2.png" alt="Picture of me playing a game on Roblox" width="480">
+        </article>
+        <article class="card">
       <img src="picture3.png" alt="Picture of me playing a different game on Roblox" width="480">
+        </article>
+      </div>
     </section>
     <section id="faq">
       <h2>
@@ -189,15 +199,26 @@
       themeBtn.addEventListener("click", function () {
         document.body.classList.toggle("dark");
       });
-      const bmiBtn = document.querySelector("#bmiBtn");
-      const weightInput = document.querySelector("#weight");
-      const heightInput = document.querySelector("#height");
-      const bmiResult = document.querySelector("#bmiResult");
-      bmiBtn.addEventListener("click", function () {
-        const weight = Number(weightInput.value);
-        const height = Number(heightInput.value) / 100;
-        const bmi = weight / (height * height);
-        bmiResult.textContent = "Your BMI is " + bmi.toFixed(1);
+      const checkBtn = document.querySelector("#checkBtn");
+      const playtimeInput = document.querySelector("#playtime");
+      const checkResult = document.querySelector("#checkResult");
+      checkBtn.addEventListener("click", function () {
+        const playtime = Number(playtimeInput.value);
+        if (playtime < 0) {
+          checkResult.textContent = "Are you sure you typed it right?";
+        }
+        else if (playtime < 240) {
+          checkResult.textContent = "Alright. Not too much.";
+        }
+        else if (playtime < 360) {
+          checkResult.textContent = "That might be a bit much.";
+        }
+        else if (playtime < 1440) {
+          checkResult.textContent = "That is definitely too much.";
+        }
+        else {
+          checkResult.textContent = "There's not even that many minutes in a day. How?";
+        }
       });
     </script>
   </main>
